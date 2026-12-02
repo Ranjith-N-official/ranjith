@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ranjith | Personal Portfolio</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="container nav-container">
+
+            <a href="#about" class="logo">
+                R<span>.</span>
+            </a>
+
+            <nav>
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#hobbies">Hobbies</a>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <main>
+
+        <!-- Hero / About Section -->
+        <section id="about" class="hero section">
+
+            <div class="container hero-content">
+
+                <div class="hero-text">
+
+                    <span class="branch-badge" id="branch"></span>
+
+                    <p class="hello">HELLO, I'M</p>
+
+                    <h1>
+                        <span id="name"></span>
+                    </h1>
+
+                    <h2>Building ideas into reality.</h2>
+
+                    <p class="bio" id="bio"></p>
+
+                    <div class="hero-buttons">
+
+                        <a href="#projects" class="btn primary-btn">
+                            Explore My Work ↗
+                        </a>
+
+                        <a href="#hobbies" class="btn secondary-btn">
+                            My Interests
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="hero-visual">
+
+                    <div class="visual-card">
+                        <div class="visual-circle">R</div>
+                        <p>Curious Mind.</p>
+                        <p class="visual-highlight">Creative Builder.</p>
+                        <span>Always Learning • Always Creating</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Skills Section -->
+        <section id="skills" class="section">
+
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="section-label">WHAT I KNOW</span>
+                    <h2>Skills & Tools</h2>
+                    <p>Technologies and tools I'm exploring.</p>
+                </div>
+
+                <div class="skills-grid" id="skills-container">
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Projects Section -->
+        <section id="projects" class="section">
+
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="section-label">MY WORK</span>
+                    <h2>Featured Projects</h2>
+                    <p>Small projects, big learning experiences.</p>
+                </div>
+
+                <div class="projects-grid" id="projects-container">
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Hobbies Section -->
+        <section id="hobbies" class="section">
+
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="section-label">BEYOND CODING</span>
+                    <h2>Hobbies & Interests</h2>
+                    <p>Things I enjoy outside academics and coding.</p>
+                </div>
+
+                <div class="hobbies-grid" id="hobbies-container">
+                </div>
+
+                <div class="add-hobby-box">
+
+                    <h3>Add a new interest</h3>
+
+                    <p>Type an emoji and hobby name to add a new card.</p>
+
+                    <div class="hobby-input-group">
+
+                        <input
+                            type="text"
+                            id="hobby-input"
+                            placeholder="Example: 🎸 Guitar"
+                            maxlength="40"
+                        >
+
+                        <button id="add-hobby-btn" class="btn primary-btn">
+                            + Add Hobby
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <div class="container footer-content">
+
+            <p>
+                © <span id="year"></span>
+                <span id="footer-name"></span>
+                . Built with curiosity.
+            </p>
+
+            <div class="social-links">
+
+                <a id="github-link" href="#" target="_blank" rel="noopener noreferrer">
+                    GitHub ↗
+                </a>
+
+                <a id="linkedin-link" href="#" target="_blank" rel="noopener noreferrer">
+                    LinkedIn ↗
+                </a>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
