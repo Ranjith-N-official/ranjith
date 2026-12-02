@@ -15,9 +15,9 @@ const BACKGROUND_COLOR = "#090d16";
 
 const CARD_COLOR = "#111827";
 
-const GITHUB_URL = "https://github.com/yourusername";
+const GITHUB_URL = "https://github.com/Ranjith-N-official";
 
-const LINKEDIN_URL = "https://www.linkedin.com/in/yourusername";
+const LINKEDIN_URL = "https://www.linkedin.com/in/ranjith-n-579867432?utm_source=share_via&utm_content=profile&utm_medium=member_android";
 
 const SKILLS = [
     "Python",
