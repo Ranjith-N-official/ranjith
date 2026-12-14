@@ -13,7 +13,7 @@ const SKILLS = [
     { name: "VS Code", symbol: "VS" },
     { name: "Flask", symbol: "F" },
     { name: "SQL", symbol: "DB" },
-    { name: "Machine Learning", symbol: "ML" }
+    
 ];
 
 const PROJECTS = [
@@ -21,8 +21,17 @@ const PROJECTS = [
         title: "PathPilot AI",
         type: "AI-powered web application",
         status: "Featured project",
-        description: "A career guidance platform that helps students explore suitable career paths through skill and interest-based recommendations. Includes personalised learning roadmaps, a resume analyser, skill tracking and milestone progress.",
-        tags: ["Python", "Flask", "Machine Learning", "HTML/CSS", "JavaScript"],
+        description: "A career guidance platform that helps students explore suitable career paths through skill and interest-based recommendations. Includes personalised learning roadmaps, a resume analyser, skill tracking and milestone progress.  AI-assisted development: ChatGPT was used for coding guidance, implementation support, and debugging.",
+        
+tags: [
+    "Python",
+    "Flask",
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "SQLite"
+],
+
         images: [
             "assets/pathpilot-1.webp",
             "assets/pathpilot-2.webp",
