@@ -23,7 +23,11 @@ const PROJECTS = [
         status: "Featured project",
         description: "A career guidance platform that helps students explore suitable career paths through skill and interest-based recommendations. Includes personalised learning roadmaps, a resume analyser, skill tracking and milestone progress.",
         tags: ["Python", "Flask", "Machine Learning", "HTML/CSS", "JavaScript"],
-        images: ["assets/pathpilot-1.webp", "assets/pathpilot-2.webp", "assets/pathpilot-3.webp"]
+        images: [
+            "assets/pathpilot-1.webp",
+            "assets/pathpilot-2.webp",
+            "assets/pathpilot-3.webp"
+        ]
     },
     {
         title: "AquaGuard",
@@ -48,86 +52,118 @@ const PROJECTS = [
     }
 ];
 
+// Display skills
 const skillsContainer = document.getElementById("skills-container");
+
 SKILLS.forEach(skill => {
     const card = document.createElement("div");
     card.className = "skill-card reveal";
+
     const symbol = document.createElement("span");
     symbol.className = "skill-symbol";
     symbol.textContent = skill.symbol;
+
     const name = document.createElement("span");
     name.textContent = skill.name;
+
     card.append(symbol, name);
     skillsContainer.appendChild(card);
 });
 
+// Display projects
 const projectsContainer = document.getElementById("projects-container");
+
 PROJECTS.forEach((project, index) => {
     const card = document.createElement("article");
     card.className = "project-card panel reveal";
 
     const visual = document.createElement("div");
     visual.className = "project-image";
+
     if (project.images && project.images.length) {
-        const img = document.createElement("img");
-        img.src = project.images[0];
-        img.alt = project.title + " application screenshot";
-        img.loading = "lazy";
-        img.onerror = () => {
-            visual.classList.add("no-image");
-            visual.innerHTML = "";
-            const placeholder = document.createElement("span");
-            placeholder.className = "project-placeholder";
-            placeholder.textContent = "PathPilot AI";
-            visual.appendChild(placeholder);
-        };
-        visual.appendChild(img);
+
+        // Display all project screenshots
+        const gallery = document.createElement("div");
+        gallery.className = "project-gallery";
+
+        project.images.forEach((imagePath, imageIndex) => {
+            const img = document.createElement("img");
+
+            img.src = imagePath;
+            img.alt = project.title + " screenshot " + (imageIndex + 1);
+            img.loading = "lazy";
+
+            img.onerror = () => {
+                img.style.display = "none";
+            };
+
+            gallery.appendChild(img);
+        });
+
+        visual.appendChild(gallery);
+
     } else {
         visual.classList.add("no-image");
+
         const placeholder = document.createElement("span");
         placeholder.className = "project-placeholder";
-        placeholder.textContent = project.title === "AquaGuard" ? "AquaGuard // IoT" : "{" + (index + 1) + "}";
+        placeholder.textContent =
+            project.title === "AquaGuard"
+                ? "AquaGuard // IoT"
+                : "{" + (index + 1) + "}";
+
         visual.appendChild(placeholder);
     }
 
     const body = document.createElement("div");
     body.className = "project-body";
+
     const topline = document.createElement("div");
     topline.className = "project-topline";
+
     const type = document.createElement("span");
     type.className = "project-type";
     type.textContent = project.type;
+
     const status = document.createElement("span");
     status.className = "project-status";
     status.textContent = project.status;
+
     topline.append(type, status);
 
     const heading = document.createElement("h3");
     heading.textContent = project.title;
+
     const description = document.createElement("p");
     description.textContent = project.description;
+
     const tags = document.createElement("div");
     tags.className = "tag-list";
+
     project.tags.forEach(tagText => {
         const tag = document.createElement("span");
         tag.className = "tag";
         tag.textContent = tagText;
         tags.appendChild(tag);
     });
+
     body.append(topline, heading, description, tags);
     card.append(visual, body);
     projectsContainer.appendChild(card);
 });
 
+// Current year
 document.getElementById("year").textContent = new Date().getFullYear();
 
 // Mobile navigation
 const menuToggle = document.getElementById("menu-toggle");
 const navLinks = document.getElementById("nav-links");
+
 menuToggle.addEventListener("click", () => {
     const isOpen = navLinks.classList.toggle("open");
     menuToggle.setAttribute("aria-expanded", String(isOpen));
 });
+
 navLinks.querySelectorAll("a").forEach(link => {
     link.addEventListener("click", () => {
         navLinks.classList.remove("open");
@@ -135,7 +171,7 @@ navLinks.querySelectorAll("a").forEach(link => {
     });
 });
 
-// Reveal elements as they enter the viewport. Respect reduced-motion preferences.
+// Reveal animations
 const revealObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -144,8 +180,15 @@ const revealObserver = new IntersectionObserver(entries => {
         }
     });
 }, { threshold: 0.12 });
-document.querySelectorAll(".reveal").forEach(element => revealObserver.observe(element));
 
-// Keep social URLs in one place for easy updates.
-document.querySelectorAll('a[href*="github.com/Ranjith-N-official"]').forEach(link => link.href = GITHUB_URL);
-document.querySelectorAll('a[href*="linkedin.com/in/ranjith-n-579867432"]').forEach(link => link.href = LINKEDIN_URL);
+document.querySelectorAll(".reveal").forEach(element => {
+    revealObserver.observe(element);
+});
+
+// Keep social URLs updated
+document.querySelectorAll('a[href*="github.com/Ranjith-N-official"]')
+    .forEach(link => link.href = GITHUB_URL);
+
+document.querySelectorAll('a[href*="linkedin.com/in/ranjith-n-579867432"]')
+    .forEach(link => link.href = LINKEDIN_URL);
+
