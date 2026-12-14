@@ -1,184 +1,140 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Ranjith | Personal Portfolio</title>
-
+    <meta name="description" content="Ranjith N — engineering student, developer and technology enthusiast.">
+    <meta name="theme-color" content="#090711">
+    <title>Ranjith N | Developer Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="grid-overlay"></div>
 
-    <!-- Navigation Bar -->
-    <header class="navbar">
-        <div class="container nav-container">
-
-            <a href="#about" class="logo">
-                R<span>.</span>
-            </a>
-
-            <nav>
+    <header class="site-header">
+        <div class="container nav-wrap">
+            <a class="brand" href="#home" aria-label="Ranjith home"><span class="brand-mark">R</span><span>ranjith<span class="brand-dot">.</span></span></a>
+            <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+            <nav class="nav-links" id="nav-links">
                 <a href="#about">About</a>
                 <a href="#skills">Skills</a>
                 <a href="#projects">Projects</a>
-                <a href="#hobbies">Hobbies</a>
+                <a href="#journey">Journey</a>
+                <a href="#contact" class="nav-contact">Let's connect <span>↗</span></a>
             </nav>
-
         </div>
     </header>
 
-
     <main>
-
-        <!-- Hero / About Section -->
-        <section id="about" class="hero section">
-
-            <div class="container hero-content">
-
-                <div class="hero-text">
-
-                    <span class="branch-badge" id="branch"></span>
-
-                    <p class="hello">HELLO, I'M</p>
-
-                    <h1>
-                        <span id="name"></span>
-                    </h1>
-
-                    <h2>Building ideas into reality.</h2>
-
-                    <p class="bio" id="bio"></p>
-
-                    <div class="hero-buttons">
-
-                        <a href="#projects" class="btn primary-btn">
-                            Explore My Work ↗
-                        </a>
-
-                        <a href="#hobbies" class="btn secondary-btn">
-                            My Interests
-                        </a>
-
+        <section class="hero section" id="home">
+            <div class="container hero-layout">
+                <div class="hero-copy reveal">
+                    <div class="eyebrow"><span class="status-dot"></span> AVAILABLE FOR LEARNING & OPPORTUNITIES</div>
+                    <p class="hero-kicker">HELLO, I'M</p>
+                    <h1>Ranjith <span class="gradient-text">N.</span></h1>
+                    <h2>Building ideas.<br><span class="muted-heading">Learning by creating.</span></h2>
+                    <p class="hero-description">I'm a first-year engineering student exploring software development, AI and creative technology. I enjoy turning ideas into practical projects and learning something new with every build.</p>
+                    <div class="hero-actions">
+                        <a class="button button-primary" href="#projects">Explore my work <span>↗</span></a>
+                        <a class="button button-ghost" href="#contact">Get in touch</a>
                     </div>
-
-                </div>
-
-                <div class="hero-visual">
-
-                    <div class="visual-card">
-                        <div class="visual-circle">R</div>
-                        <p>Curious Mind.</p>
-                        <p class="visual-highlight">Creative Builder.</p>
-                        <span>Always Learning • Always Creating</span>
+                    <div class="hero-socials">
+                        <a href="https://github.com/Ranjith-N-official" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                        <a href="https://www.linkedin.com/in/ranjith-n-579867432/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
                     </div>
-
                 </div>
-
+                <div class="hero-art reveal">
+                    <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+                    <div class="hero-glow"></div>
+                    <div class="code-window">
+                        <div class="window-bar"><div class="window-dots"><i></i><i></i><i></i></div><span>developer.py</span><span class="window-lock">●</span></div>
+                        <div class="code-content">
+                            <p><span class="code-purple">class</span> <span class="code-cyan">Developer</span>:</p>
+                            <p class="indent"><span class="code-purple">def</span> <span class="code-yellow">__init__</span>(self):</p>
+                            <p class="indent2">self.name = <span class="code-green">"Ranjith"</span></p>
+                            <p class="indent2">self.focus = [</p>
+                            <p class="indent3"><span class="code-green">"Python"</span>,</p>
+                            <p class="indent3"><span class="code-green">"AI & ML"</span>,</p>
+                            <p class="indent3"><span class="code-green">"Web Development"</span></p>
+                            <p class="indent2">]</p>
+                            <p class="indent2">self.mindset = <span class="code-green">"Always learning"</span></p>
+                            <p class="cursor-line"><span class="code-purple">return</span> <span class="code-cyan">progress</span><b class="cursor"></b></p>
+                        </div>
+                    </div>
+                    <div class="floating-chip chip-top"><span>✦</span> Curious mind</div>
+                    <div class="floating-chip chip-bottom"><span class="chip-pulse"></span> Building in progress</div>
+                    <div class="hero-index">01 <span>/ 04</span></div>
+                </div>
             </div>
-
+            <a class="scroll-cue" href="#about"><span></span> SCROLL TO EXPLORE</a>
         </section>
 
-
-        <!-- Skills Section -->
-        <section id="skills" class="section">
-
+        <section class="section about-section" id="about">
             <div class="container">
-
-                <div class="section-heading">
-                    <span class="section-label">WHAT I KNOW</span>
-                    <h2>Skills & Tools</h2>
-                    <p>Technologies and tools I'm exploring.</p>
+                <div class="section-heading reveal"><span class="section-index">01 — ABOUT</span><h2>A little about <span class="gradient-text">me.</span></h2></div>
+                <div class="about-grid">
+                    <div class="about-main panel reveal">
+                        <span class="panel-label">THE PERSON BEHIND THE CODE</span>
+                        <h3>Curiosity is where<br>every project starts.</h3>
+                        <p>I'm currently pursuing my first year of engineering in Computer Science and Data Science. I'm developing my programming foundations while exploring how technology can solve real problems.</p>
+                        <p>My approach is simple: understand the problem, build a working solution, learn from what doesn't work, and keep improving.</p>
+                    </div>
+                    <div class="about-side reveal">
+                        <div class="mini-stat panel"><span class="stat-symbol">⌘</span><strong>01<span>st</span></strong><p>Year engineering student</p></div>
+                        <div class="mini-stat panel"><span class="stat-symbol">✳</span><strong>Build<span>.</span></strong><p>Learn through projects</p></div>
+                    </div>
                 </div>
-
-                <div class="skills-grid" id="skills-container">
-                </div>
-
             </div>
-
         </section>
 
-
-        <!-- Projects Section -->
-        <section id="projects" class="section">
-
+        <section class="section skills-section" id="skills">
             <div class="container">
-
-                <div class="section-heading">
-                    <span class="section-label">MY WORK</span>
-                    <h2>Featured Projects</h2>
-                    <p>Small projects, big learning experiences.</p>
-                </div>
-
-                <div class="projects-grid" id="projects-container">
-                </div>
-
+                <div class="section-heading reveal"><span class="section-index">02 — TOOLKIT</span><h2>Tools I'm <span class="gradient-text">working with.</span></h2><p>Skills grow through practice. Here's what I'm learning and using.</p></div>
+                <div class="skills-grid" id="skills-container"></div>
             </div>
-
         </section>
 
-
-        <!-- Hobbies Section -->
-        <section id="hobbies" class="section">
-
+        <section class="section projects-section" id="projects">
             <div class="container">
-
-                <div class="section-heading">
-                    <span class="section-label">BEYOND CODING</span>
-                    <h2>Hobbies & Interests</h2>
-                    <p>Things I enjoy outside academics and coding.</p>
-                </div>
-
-                <div class="hobbies-grid" id="hobbies-container">
-                
-
-              
-
-                  
-
-                    
-
-                </div>
-
+                <div class="section-heading reveal"><span class="section-index">03 — SELECTED WORK</span><h2>Things I've <span class="gradient-text">built.</span></h2><p>A few projects that represent my learning journey so far.</p></div>
+                <div class="projects-grid" id="projects-container"></div>
             </div>
-
         </section>
 
+        <section class="section journey-section" id="journey">
+            <div class="container">
+                <div class="section-heading reveal"><span class="section-index">04 — THE JOURNEY</span><h2>Learning, trying, <span class="gradient-text">growing.</span></h2></div>
+                <div class="journey-grid">
+                    <article class="journey-card panel reveal"><span class="timeline-mark">01</span><div><span class="panel-label">EDUCATION</span><h3>Engineering Student</h3><p>First-year student exploring Computer Science and Data Science, with an interest in AI/ML and software development.</p></div></article>
+                    <article class="journey-card panel reveal"><span class="timeline-mark">02</span><div><span class="panel-label">WORKSHOP PROJECT</span><h3>AquaGuard</h3><p>Contributed to a prototype concept focused on improving safety for offshore fishermen through boat-condition monitoring.</p></div></article>
+                    <article class="journey-card panel reveal"><span class="timeline-mark">03</span><div><span class="panel-label">MILESTONE</span><h3>First competition win</h3><p>Won my first competition at TECH TOPIA 2.0 after a hands-on software and hardware workshop.</p></div></article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section contact-section" id="contact">
+            <div class="container contact-panel panel reveal">
+                <span class="section-index">05 — CONTACT</span>
+                <h2>Have an idea?<br><span class="gradient-text">Let's connect.</span></h2>
+                <p>I'm always interested in learning, collaborating and connecting with people who build meaningful things.</p>
+                <div class="hero-actions">
+                    <a class="button button-primary" href="mailto:">Email me <span>↗</span></a>
+                    <a class="button button-ghost" href="https://www.linkedin.com/in/ranjith-n-579867432/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a>
+                </div>
+            </div>
+        </section>
     </main>
 
-
-    <!-- Footer -->
-    <footer class="footer">
-
-        <div class="container footer-content">
-
-            <p>
-                © <span id="year"></span>
-                <span id="footer-name"></span>
-                . Built with curiosity.
-            </p>
-
-            <div class="social-links">
-
-                <a id="github-link" href="https://github.com/Ranjith-N-official" target="_blank" rel="noopener noreferrer">
-                    GitHub ↗
-                </a>
-
-                <a id="linkedin-link" href="https://www.linkedin.com/in/ranjith-n-579867432?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer">
-                    LinkedIn ↗
-                </a>
-
-            </div>
-
-        </div>
-
+    <footer class="site-footer">
+        <div class="container footer-wrap"><a class="brand" href="#home"><span class="brand-mark">R</span><span>ranjith<span class="brand-dot">.</span></span></a><p>Designed & built with curiosity. © <span id="year"></span> Ranjith N</p><a href="#home" class="back-top">BACK TO TOP ↑</a></div>
     </footer>
-
-
     <script src="script.js"></script>
-
 </body>
 </html>
+
+
