@@ -1,279 +1,151 @@
 
-// ================================================
-// === EDIT ONLY INSIDE THE QUOTES "" BELOW ===
-// ================================================
-
-const MY_NAME = "Ranjith N";
-
-const MY_BRANCH = "1st Year Engineering Student";
-
-const MY_BIO = "Curious builder exploring web development, AI, and creative tech.";
-
-const THEME_COLOR = "#14b8a6";
-
-const BACKGROUND_COLOR = "#090d16";
-
-const CARD_COLOR = "#111827";
-
+// Portfolio content and interactions
 const GITHUB_URL = "https://github.com/Ranjith-N-official";
-
-const LINKEDIN_URL = "https://www.linkedin.com/in/ranjith-n-579867432?utm_source=share_via&utm_content=profile&utm_medium=member_android";
+const LINKEDIN_URL = "https://www.linkedin.com/in/ranjith-n-579867432/";
 
 const SKILLS = [
-    "Python",
-    "pandas",
-    "Numpy",
-    "Git & GitHub",
-    "VS Code"
-];
-
-const HOBBIES = [
-    "🏏 Cricket",
-    "♟️ Chess",
-    "🎨 Poster Design",
-    "🎵 Music"
+    { name: "Python", symbol: "Py" },
+    { name: "HTML & CSS", symbol: "</>" },
+    { name: "JavaScript", symbol: "JS" },
+    { name: "NumPy", symbol: "N" },
+    { name: "Pandas", symbol: "Pd" },
+    { name: "Git & GitHub", symbol: "⌘" },
+    { name: "VS Code", symbol: "VS" },
+    { name: "Flask", symbol: "F" },
+    { name: "SQL", symbol: "DB" },
+    { name: "Machine Learning", symbol: "ML" }
 ];
 
 const PROJECTS = [
-    "Prime Number Identifier | A Python program that checks whether a given number is prime.",
-    "Multiplication Table Generator | A simple Python program that generates multiplication tables."
+    {
+        title: "PathPilot AI",
+        type: "AI-powered web application",
+        status: "Featured project",
+        description: "A career guidance platform that helps students explore suitable career paths through skill and interest-based recommendations. Includes personalised learning roadmaps, a resume analyser, skill tracking and milestone progress.",
+        tags: ["Python", "Flask", "Machine Learning", "HTML/CSS", "JavaScript"],
+        images: ["assets/pathpilot-1.webp", "assets/pathpilot-2.webp", "assets/pathpilot-3.webp"]
+    },
+    {
+        title: "AquaGuard",
+        type: "IoT safety prototype",
+        status: "Workshop project",
+        description: "A prototype concept focused on offshore fishermen safety. It explores boat-condition monitoring, including water ingress, nearby obstacles and dangerous boat movement, with alerts shared over Wi-Fi.",
+        tags: ["ESP32", "IoT", "Python/C++ concepts", "Sensors"]
+    },
+    {
+        title: "Prime Number Identifier",
+        type: "Python programming",
+        status: "Learning project",
+        description: "A beginner-friendly Python program that checks whether a given number is prime, helping strengthen loops, conditions and problem-solving fundamentals.",
+        tags: ["Python", "Logic", "Conditionals"]
+    },
+    {
+        title: "Multiplication Table Generator",
+        type: "Python programming",
+        status: "Learning project",
+        description: "A simple command-line program that generates multiplication tables and builds confidence with loops, user input and formatted output.",
+        tags: ["Python", "Loops", "CLI"]
+    }
 ];
 
-
-// ================================================
-// DO NOT EDIT BELOW THIS LINE
-// ================================================
-
-
-// Apply Theme Colors
-
-document.documentElement.style.setProperty(
-    "--theme-color",
-    THEME_COLOR
-);
-
-document.documentElement.style.setProperty(
-    "--background-color",
-    BACKGROUND_COLOR
-);
-
-document.documentElement.style.setProperty(
-    "--card-color",
-    CARD_COLOR
-);
-
-
-// Display Personal Information
-
-document.getElementById("name").textContent = MY_NAME;
-
-document.getElementById("branch").textContent = MY_BRANCH;
-
-document.getElementById("bio").textContent = MY_BIO;
-
-document.getElementById("footer-name").textContent = MY_NAME;
-
-
-// Display Current Year
-
-document.getElementById("year").textContent =
-    new Date().getFullYear();
-
-
-// ================================================
-// SKILLS SECTION
-// ================================================
-
 const skillsContainer = document.getElementById("skills-container");
-
-SKILLS.forEach(function(skill) {
-
+SKILLS.forEach(skill => {
     const card = document.createElement("div");
-
-    card.className = "skill-card";
-
-    card.textContent = skill;
-
+    card.className = "skill-card reveal";
+    const symbol = document.createElement("span");
+    symbol.className = "skill-symbol";
+    symbol.textContent = skill.symbol;
+    const name = document.createElement("span");
+    name.textContent = skill.name;
+    card.append(symbol, name);
     skillsContainer.appendChild(card);
-
 });
 
+const projectsContainer = document.getElementById("projects-container");
+PROJECTS.forEach((project, index) => {
+    const card = document.createElement("article");
+    card.className = "project-card panel reveal";
 
-// ================================================
-// PROJECTS SECTION
-// ================================================
+    const visual = document.createElement("div");
+    visual.className = "project-image";
+    if (project.images && project.images.length) {
+        const img = document.createElement("img");
+        img.src = project.images[0];
+        img.alt = project.title + " application screenshot";
+        img.loading = "lazy";
+        img.onerror = () => {
+            visual.classList.add("no-image");
+            visual.innerHTML = "";
+            const placeholder = document.createElement("span");
+            placeholder.className = "project-placeholder";
+            placeholder.textContent = "PathPilot AI";
+            visual.appendChild(placeholder);
+        };
+        visual.appendChild(img);
+    } else {
+        visual.classList.add("no-image");
+        const placeholder = document.createElement("span");
+        placeholder.className = "project-placeholder";
+        placeholder.textContent = project.title === "AquaGuard" ? "AquaGuard // IoT" : "{" + (index + 1) + "}";
+        visual.appendChild(placeholder);
+    }
 
-const projectsContainer =
-    document.getElementById("projects-container");
-
-PROJECTS.forEach(function(project, index) {
-
-    // Separate title and description using |
-
-    const parts = project.split("|");
-
-    const title = parts[0].trim();
-
-    const description = parts.slice(1).join("|").trim();
-
-    // Create project card
-
-    const card = document.createElement("div");
-
-    card.className = "project-card";
-
-    // Project number
-
-    const number = document.createElement("span");
-
-    number.className = "project-number";
-
-    number.textContent = "PROJECT 0" + (index + 1);
-
-    // Project title
+    const body = document.createElement("div");
+    body.className = "project-body";
+    const topline = document.createElement("div");
+    topline.className = "project-topline";
+    const type = document.createElement("span");
+    type.className = "project-type";
+    type.textContent = project.type;
+    const status = document.createElement("span");
+    status.className = "project-status";
+    status.textContent = project.status;
+    topline.append(type, status);
 
     const heading = document.createElement("h3");
-
-    heading.textContent = title;
-
-    // Project description
-
-    const paragraph = document.createElement("p");
-
-    paragraph.textContent = description;
-
-    // Add everything to the card
-
-    card.appendChild(number);
-
-    card.appendChild(heading);
-
-    card.appendChild(paragraph);
-
+    heading.textContent = project.title;
+    const description = document.createElement("p");
+    description.textContent = project.description;
+    const tags = document.createElement("div");
+    tags.className = "tag-list";
+    project.tags.forEach(tagText => {
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = tagText;
+        tags.appendChild(tag);
+    });
+    body.append(topline, heading, description, tags);
+    card.append(visual, body);
     projectsContainer.appendChild(card);
-
 });
 
+document.getElementById("year").textContent = new Date().getFullYear();
 
-// ================================================
-// HOBBIES SECTION
-// ================================================
-
-const hobbiesContainer =
-    document.getElementById("hobbies-container");
-
-
-// Function to create a hobby card
-
-function addHobbyCard(hobby) {
-
-    const card = document.createElement("div");
-
-    card.className = "hobby-card";
-
-    const icon = document.createElement("span");
-
-    const label = document.createElement("p");
-
-    // Separate the first emoji from its label
-
-    const emoji = hobby.match(
-        /^\p{Extended_Pictographic}(?:\uFE0F|\uFE0E)?(?:\u200D\p{Extended_Pictographic}(?:\uFE0F|\uFE0E)?)*/u
-    );
-
-    if (emoji) {
-
-        icon.textContent = emoji[0];
-
-        label.textContent = hobby.slice(emoji[0].length).trim();
-
-    } else {
-
-        icon.textContent = "✦";
-
-        label.textContent = hobby;
-
-    }
-
-    card.appendChild(icon);
-
-    card.appendChild(label);
-
-    hobbiesContainer.appendChild(card);
-
-}
-
-
-// Display Default Hobbies
-
-HOBBIES.forEach(function(hobby) {
-
-    addHobbyCard(hobby);
-
+// Mobile navigation
+const menuToggle = document.getElementById("menu-toggle");
+const navLinks = document.getElementById("nav-links");
+menuToggle.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+});
+navLinks.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+    });
 });
 
+// Reveal elements as they enter the viewport. Respect reduced-motion preferences.
+const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.12 });
+document.querySelectorAll(".reveal").forEach(element => revealObserver.observe(element));
 
-// ================================================
-// ADD NEW HOBBY FEATURE
-// ================================================
-
-const hobbyInput = document.getElementById("hobby-input");
-
-const addHobbyButton =
-    document.getElementById("add-hobby-btn");
-
-
-// Add hobby when button is clicked
-
-function handleAddHobby() {
-
-    const newHobby = hobbyInput.value.trim();
-
-    // Prevent empty hobbies
-
-    if (newHobby === "") {
-
-        hobbyInput.focus();
-
-        return;
-
-    }
-
-    // Create and display the new card
-
-    addHobbyCard(newHobby);
-
-    // Clear input box
-
-    hobbyInput.value = "";
-
-    hobbyInput.focus();
-
-}
-
-
-// Button click event
-
-addHobbyButton.addEventListener("click", handleAddHobby);
-
-
-// Press Enter to add hobby
-
-hobbyInput.addEventListener("keydown", function(event) {
-
-    if (event.key === "Enter") {
-
-        handleAddHobby();
-
-    }
-
-});
-
-
-// ================================================
-// FOOTER SOCIAL LINKS
-// ================================================
-
-document.getElementById("github-link").href = GITHUB_URL;
-
-document.getElementById("linkedin-link").href = LINKEDIN_URL;
+// Keep social URLs in one place for easy updates.
+document.querySelectorAll('a[href*="github.com/Ranjith-N-official"]').forEach(link => link.href = GITHUB_URL);
+document.querySelectorAll('a[href*="linkedin.com/in/ranjith-n-579867432"]').forEach(link => link.href = LINKEDIN_URL);
