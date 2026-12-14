@@ -171,19 +171,40 @@ navLinks.querySelectorAll("a").forEach(link => {
     });
 });
 
-// Reveal animations
-const revealObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            revealObserver.unobserve(entry.target);
-        }
-    });
-}, { threshold: 0.12 });
 
-document.querySelectorAll(".reveal").forEach(element => {
-    revealObserver.observe(element);
-});
+// Reveal animations
+const revealElements = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0,
+        rootMargin: "0px 0px 50px 0px"
+    });
+
+    revealElements.forEach(element => {
+        revealObserver.observe(element);
+    });
+
+    // Fallback: reveal any elements still hidden
+    // if the observer does not activate.
+    setTimeout(() => {
+        revealElements.forEach(element => {
+            element.classList.add("visible");
+        });
+    }, 2500);
+
+} else {
+    revealElements.forEach(element => {
+        element.classList.add("visible");
+    });
+}
 
 // Keep social URLs updated
 document.querySelectorAll('a[href*="github.com/Ranjith-N-official"]')
