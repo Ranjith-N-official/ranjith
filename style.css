@@ -37,31 +37,33 @@ button{font:inherit}
 .project-gallery {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 10px;
+    gap: 14px;
     width: 100%;
-    height: 100%;
-    padding: 12px;
+    padding: 18px;
     box-sizing: border-box;
     align-items: center;
 }
 
 .project-gallery img {
-    display: block;
     width: 100%;
-    height: 180px;
+    height: 260px;
     object-fit: contain;
     background: #100d1c;
-    border: 1px solid rgba(160, 120, 255, 0.25);
-    border-radius: 10px;
+    border: 1px solid rgba(160, 120, 255, 0.3);
+    border-radius: 12px;
+    transition: transform 0.3s ease;
 }
 
-@media (max-width: 600px) {
+.project-gallery img:hover {
+    transform: scale(1.04);
+}
+
+@media (max-width: 700px) {
     .project-gallery {
-        gap: 5px;
-        padding: 8px;
+        grid-template-columns: 1fr;
     }
 
     .project-gallery img {
-        height: 110px;
+        height: 220px;
     }
 }
