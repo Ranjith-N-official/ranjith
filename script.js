@@ -17,6 +17,32 @@ const SKILLS = [
 ];
 
 const PROJECTS = [
+       {
+        title: "Checkmate AI",
+        type: "AI-powered claim investigation platform",
+        status: "Featured project",
+        description: "An AI-powered claim investigation platform that researches user-submitted claims, retrieves relevant online sources and analyses evidence to generate clear explanations, key findings and evidence gaps. Integrates Groq AI for AI-assisted analysis.",
+        tags: [
+            "Python",
+            "Flask",
+            "Groq AI",
+            "Web Research",
+            "BeautifulSoup",
+            "HTML",
+            "CSS",
+            "JavaScript"
+        ],
+        links: [
+            {
+                text: "Live Demo",
+                url: "https://checkmate-ai-ut46.onrender.com/"
+            },
+            {
+                text: "View Source",
+                url: "https://github.com/Ranjith-N-official/checkmate-AI"
+            }
+        ]
+    },
     {
         title: "PathPilot AI",
         type: "AI-powered web application",
@@ -156,9 +182,28 @@ PROJECTS.forEach((project, index) => {
         tags.appendChild(tag);
     });
 
-    body.append(topline, heading, description, tags);
+      body.append(topline, heading, description, tags);
+
+    // Project links
+    if (project.links && project.links.length) {
+        const linksContainer = document.createElement("div");
+        linksContainer.className = "project-links";
+
+        project.links.forEach(link => {
+            const anchor = document.createElement("a");
+            anchor.className = "project-link";
+            anchor.textContent = link.text;
+            anchor.href = link.url;
+            anchor.target = "_blank";
+            anchor.rel = "noopener noreferrer";
+
+            linksContainer.appendChild(anchor);
+        });
+
+        body.appendChild(linksContainer);
+    }
+
     card.append(visual, body);
-    projectsContainer.appendChild(card);
 });
 
 // Current year
