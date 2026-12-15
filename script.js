@@ -204,6 +204,7 @@ PROJECTS.forEach((project, index) => {
     }
 
     card.append(visual, body);
+    projectsContainer.appendChild(card);
 });
 
 // Current year
