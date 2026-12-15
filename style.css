@@ -67,3 +67,25 @@ button{font:inherit}
         height: 220px;
     }
 }
+.project-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.project-link {
+    display: inline-block;
+    padding: 10px 18px;
+    border: 1px solid var(--accent, currentColor);
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.25s ease;
+}
+
+.project-link:hover {
+    transform: translateY(-3px);
+    opacity: 0.8;
+}
